@@ -1,0 +1,127 @@
+/* Sunpatch — style.css. One job: the page around the canvas. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+  background: #efe6cf;
+  color: #33302a;
+}
+#app { width: 1280px; margin: 0 auto; padding: 6px 10px; }
+
+#topbar {
+  display: flex; align-items: center; gap: 10px;
+  background: #fffdf6; border: 2px solid #d8cba8; border-radius: 10px;
+  padding: 6px 12px; height: 54px;
+}
+.title { font-size: 22px; font-weight: 800; color: #4d8a3a; }
+.stat { font-size: 15px; font-weight: 700; background: #f2ecd9; border-radius: 8px; padding: 5px 10px; }
+.stat.season { color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,0.25); }
+.stat.coins { background: #fff3b0; color: #7a5b00; }
+.goal { flex: 1; min-width: 0; position: relative; height: 26px; background: #e8e0c8; border-radius: 13px; overflow: hidden; }
+.goal-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #8fce6e, #f2c94c); }
+.goal span { position: relative; display: block; text-align: center; line-height: 26px; font-size: 13px; font-weight: 700; }
+.end-day {
+  font-size: 15px; font-weight: 800; color: #fff; background: #4d8a3a;
+  border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+}
+.end-day:hover { background: #3f7431; }
+.end-day:disabled { background: #b9b9b9; cursor: default; }
+.help-btn {
+  width: 32px; height: 32px; border-radius: 50%; border: 2px solid #4d8a3a;
+  background: #fff; color: #4d8a3a; font-size: 17px; font-weight: 800; cursor: pointer;
+}
+
+.calendar { display: flex; gap: 14px; padding: 6px 4px 2px; }
+.cal-group { display: flex; flex-direction: column; gap: 2px; }
+.cal-label { font-size: 11px; font-weight: 800; color: #7a6a4d; text-transform: uppercase; letter-spacing: 1px; }
+.cal-days { display: flex; gap: 3px; }
+.cal-day {
+  width: 26px; height: 22px; border-radius: 5px; text-align: center;
+  line-height: 22px; font-size: 12px; font-weight: 700; color: rgba(0,0,0,0.55);
+  opacity: 0.75;
+}
+.cal-day.today { outline: 3px solid #33302a; opacity: 1; color: #000; transform: scale(1.12); }
+.cal-day.past { opacity: 0.4; }
+
+.help {
+  display: none; background: #fffbe8; border: 1px solid #e8d98a; border-radius: 8px;
+  padding: 8px 12px; font-size: 13px; line-height: 1.5; margin: 2px 0 4px;
+}
+.help.open { display: block; }
+
+#middle { display: flex; gap: 12px; align-items: flex-start; }
+#garden-wrap { position: relative; flex: 0 0 840px; }
+#garden { display: block; border-radius: 12px; border: 3px solid #7a5b34; background: #a9d18e; }
+
+#side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.panel { background: #fffdf6; border: 2px solid #d8cba8; border-radius: 10px; padding: 8px 10px; }
+.panel h2 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #7a6a4d; }
+
+.tools { display: flex; gap: 8px; align-items: stretch; }
+.tool {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  background: #f2ecd9; border: 2px solid #d8cba8; border-radius: 8px; padding: 6px 4px; cursor: pointer;
+}
+.tool.selected { border-color: #4d8a3a; background: #e2f2d5; box-shadow: 0 0 0 2px #4d8a3a33; }
+.tool-icon { font-size: 22px; }
+.tool-name { font-size: 13px; font-weight: 800; }
+.tool-hint { font-size: 11px; color: #7a6a4d; }
+.can-gauge { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+.gauge { width: 60px; height: 12px; background: #e8e0c8; border-radius: 6px; overflow: hidden; }
+.gauge-fill { height: 100%; background: #4aa3df; }
+.gauge-fill.empty { background: #e05252; }
+
+.seeds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.seed-card {
+  display: flex; gap: 6px; align-items: center; background: #f8f4e6; min-width: 0;
+  border: 2px solid #e0d6b8; border-radius: 8px; padding: 5px 6px; cursor: pointer;
+}
+.seed-card.selected { border-color: #4d8a3a; background: #e2f2d5; }
+.seed-card.empty { opacity: 0.55; }
+.seed-emoji { font-size: 24px; }
+.seed-info { flex: 1; min-width: 0; }
+.seed-name { font-size: 13px; font-weight: 800; }
+.seed-meta { font-size: 11px; color: #7a6a4d; }
+.seed-blurb { font-size: 11px; color: #8a7a5c; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seed-side { text-align: center; }
+.seed-count { font-size: 15px; font-weight: 800; }
+.buy-btn {
+  font-size: 11px; font-weight: 700; background: #f2c94c; border: 1px solid #d9a91f;
+  border-radius: 6px; padding: 3px 6px; cursor: pointer; white-space: nowrap;
+}
+.buy-btn:hover { background: #ffd94d; }
+
+.harvest-list { min-height: 22px; font-size: 13px; }
+.harvest-row { display: flex; justify-content: space-between; padding: 2px 0; }
+.harvest-empty { color: #8a7a5c; font-style: italic; }
+.harvest-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.harvest-foot span { font-size: 13px; font-weight: 700; }
+.sell-btn {
+  font-size: 13px; font-weight: 800; color: #fff; background: #b98a1d;
+  border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer;
+}
+.sell-btn:disabled { background: #b9b9b9; cursor: default; }
+
+.log { font-size: 12.5px; line-height: 1.45; min-height: 66px; }
+.log b { color: #4d8a3a; }
+
+.overlay {
+  display: none; position: fixed; inset: 0; background: rgba(40, 50, 30, 0.55);
+  align-items: center; justify-content: center; z-index: 10;
+}
+.overlay.show { display: flex; }
+.overlay-card { background: #fffdf6; border-radius: 14px; padding: 24px 32px; max-width: 520px; text-align: center; }
+.overlay-card h2 { margin: 0 0 10px; font-size: 26px; color: #4d8a3a; }
+.overlay-card p { font-size: 15px; line-height: 1.5; }
+.restart-btn {
+  font-size: 16px; font-weight: 800; color: #fff; background: #4d8a3a;
+  border: none; border-radius: 10px; padding: 10px 22px; cursor: pointer;
+}
+
+.selftest {
+  position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,0.95);
+  border: 2px solid #4d8a3a; border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; line-height: 1.5; max-width: 420px; z-index: 5;
+}
+.selftest h2 { margin: 0 0 4px; font-size: 15px; }

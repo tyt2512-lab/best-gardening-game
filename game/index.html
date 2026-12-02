@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpatch — a four-season garden</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="title">🌻 Sunpatch</div>
+    <div class="stat" id="day-label">Day 1 / 28</div>
+    <div class="stat season" id="season-label">Spring</div>
+    <div class="stat" id="weather-label">☀️ Sunny</div>
+    <div class="stat coins" id="coins-label">🪙 30</div>
+    <div class="goal"><div id="goal-fill" class="goal-fill"></div><span id="goal-text">Goal 30 / 400 coins</span></div>
+    <button id="end-day" class="end-day">End Day ⏭ (Space)</button>
+    <button id="help-btn" class="help-btn" title="How to play">?</button>
+  </header>
+  <div id="calendar" class="calendar" title="The season calendar — 28 days, four seasons"></div>
+  <div id="help" class="help">
+    <b>How to play:</b> Pick a seed (keys 3–8) and click an empty bed to plant.
+    Pick the watering can (2) and click a bed to water it — watered crops grow overnight.
+    Click the well (or R) to refill the can. Ripe crops say READY! — click them to harvest.
+    Sell the basket (S) for coins. Pull weeds with the hand (1). Rain waters everything for free.
+    Crops grow double in their favourite season. Reach 400 coins by the end of Winter (Day 28)!
+  </div>
+  <main id="middle">
+    <div id="garden-wrap">
+      <canvas id="garden" width="840" height="560"></canvas>
+      <div id="selftest" class="selftest" style="display:none"></div>
+    </div>
+    <aside id="side">
+      <section class="panel">
+        <h2>Tools</h2>
+        <div id="tools" class="tools"></div>
+      </section>
+      <section class="panel">
+        <h2>Seed shop — click a seed, then a bed</h2>
+        <div id="seeds" class="seeds"></div>
+      </section>
+      <section class="panel">
+        <h2>Harvest basket</h2>
+        <div id="harvest-list" class="harvest-list"></div>
+        <div class="harvest-foot">
+          <span id="harvest-value"></span>
+          <button id="sell-all" class="sell-btn">Sell all (S)</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Garden log</h2>
+        <div id="log" class="log"></div>
+      </section>
+    </aside>
+  </main>
+  <div id="overlay" class="overlay">
+    <div class="overlay-card">
+      <h2 id="end-title">Season over</h2>
+      <div id="end-body"></div>
+      <button id="restart" class="restart-btn">Play again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
